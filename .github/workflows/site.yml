@@ -27,6 +27,8 @@ jobs:
       - run: node --test
       - name: Read versions
         id: versions
+        # A Drive outage must not block page changes; the saved versions stay in use.
+        continue-on-error: true
         run: |
           node tools/update-versions.mjs
           if [ -n "$(git status --porcelain versions.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi

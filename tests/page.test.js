@@ -40,3 +40,13 @@ test('images exist and carry alt text', () => {
     assert.ok(existsSync(new URL(/ src="([^"]+)"/.exec(image)[1], root)), image);
   }
 });
+
+test('the LISP card and guide tell what differs from the installed programs', () => {
+  assert.ok(html.includes('원본 파일에 바로 저장'), 'XXB overwrites the drawings');
+  assert.ok(html.includes('CAD 리습은 회사 밖에서는 알림이 오지 않으니'), 'no update notice outside the office');
+  assert.ok(html.includes('CAD 리습은 위 카드의 안내대로'), 'the LISP is not an installer');
+});
+
+test('HI VIEW editing is described as photo editing only', () => {
+  assert.ok(html.includes('<li>사진 회전·자르기·크기 변경</li>'));
+});
