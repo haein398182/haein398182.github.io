@@ -50,3 +50,9 @@ test('the LISP card and guide tell what differs from the installed programs', ()
 test('HI VIEW editing is described as photo editing only', () => {
   assert.ok(html.includes('<li>사진 회전·자르기·크기 변경</li>'));
 });
+
+test('card copy uses the wording the owner asked for', () => {
+  for (const text of ['Revit 애드인', '리비전 클라우드와 글 상자로 검토 표시', '리비전 클라우드를 표로 정리',
+    'Windows 탐색기보다 편하게 탐색', '연결이 잠깐 끊겨도 끊긴 곳부터 이어지는 복사', '다양한 형식']) assert.ok(html.includes(text), text);
+  for (const text of ['구름 마크', '아이폰', '애드온']) assert.ok(!html.includes(text), text);
+});
