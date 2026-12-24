@@ -31,11 +31,10 @@ await Promise.all([
     return response.headers.get('content-range');
   })),
   ...versions.map(([, id, kind]) => check(`version ${id.slice(0, 6)}`, links[0].replace(/id=.*/, `id=${id}`),
-    {Origin: 'https://haein398182.github.io'}, async response => {
+    {}, async response => {
       const text = await response.text();
       const info = kind === 'lisp' ? parseLisp(text) : parseLatest(text);
       need(info, 'no version in response');
-      need(response.headers.get('access-control-allow-origin') === '*', 'no CORS header');
       return info.version;
     })),
 ]);

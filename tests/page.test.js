@@ -24,8 +24,12 @@ test('install guidance is on the page', () => {
   for (const text of ['Revit 2026.5 이상', '추가 정보', '스마트 앱 컨트롤', 'APPLOAD']) assert.ok(html.includes(text), text);
 });
 
-test('unreleased or internal programs are not advertised', () => {
-  for (const text of ['gohome', '동영상 중복']) assert.ok(!html.includes(text), text);
+test('HI VIEW mentions the video duplicate search released in 0.5.0', () => {
+  assert.ok(html.includes('중복된 사진과 동영상 찾기'));
+});
+
+test('the company-only gohome is not on the page', () => {
+  assert.ok(!html.includes('gohome'));
 });
 
 test('images exist and carry alt text', () => {

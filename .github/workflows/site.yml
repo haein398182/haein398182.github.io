@@ -1,0 +1,51 @@
+name: site
+
+# Reads the current versions from Google Drive and publishes the page.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: site
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test
+      - name: Read versions
+        id: versions
+        run: |
+          node tools/update-versions.mjs
+          if [ -n "$(git status --porcelain versions.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Collect site files
+        if: github.event_name != 'schedule' || steps.versions.outputs.changed
+        run: |
+          mkdir _site
+          cp -r index.html style.css app.js version.js versions.json favicon.ico icons _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.versions.outputs.changed
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: github.event_name != 'schedule' || steps.versions.outputs.changed
+      # Committed after publishing: if publishing fails, the next run sees the change again.
+      - name: Save versions
+        if: steps.versions.outputs.changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add versions.json
+          git commit -m '버전 갱신'
+          git push

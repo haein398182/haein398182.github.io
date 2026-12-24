@@ -23,14 +23,22 @@ export function formatLabel({version, bytes}) {
   return `v${version} · ${size < 10 ? size.toFixed(1) : Math.round(size)}MB`;
 }
 
-export async function loadAll(items, fetchText, apply) {
-  await Promise.all(items.map(async item => {
+// Reads every item; one that fails or is unreadable keeps its previous entry.
+export async function collectVersions(items, fetchText, previous) {
+  const found = await Promise.all(items.map(async ({id, kind}) => {
     try {
-      const text = await fetchText(item.id);
-      const info = item.kind === 'lisp' ? parseLisp(text) : parseLatest(text);
-      if (info) apply(item, info);
+      const text = await fetchText(id);
+      return kind === 'lisp' ? parseLisp(text) : parseLatest(text);
     } catch {
-      // The version is optional: leave its place empty and keep the download link.
+      return null;
     }
   }));
+  const versions = {};
+  const failed = [];
+  items.forEach(({id}, i) => {
+    if (!found[i]) failed.push(id);
+    const info = found[i] ?? previous[id];
+    if (info) versions[id] = info;
+  });
+  return {versions, failed};
 }
