@@ -4,7 +4,7 @@ import {parseLatest, parseLisp} from '../version.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replaceAll('&amp;', '&');
 const names = ['HI_Setup_R26.exe', 'HI_Setup_R27.exe', 'HIPdf-Setup.exe', 'HIFile-Setup.exe',
-  'HIView-Setup.exe', 'HIZip-Setup.exe', 'HI_XClipTrim.lsp'];
+  'HIView-Setup.exe', 'HI_XClipTrim.lsp'];
 const links = [...html.matchAll(/class="download" href="([^"]+)"/g)].map(match => match[1]);
 const versions = [...html.matchAll(/data-version-id="([^"]+)" data-kind="([^"]+)"/g)];
 

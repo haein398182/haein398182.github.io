@@ -41,7 +41,7 @@ h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.02em; }
 .top p { margin: 10px 0 14px; color: var(--muted); font-size: 18px; }
 .top a { color: inherit; text-underline-offset: 4px; }
 
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
 .card {
   display: flex;
@@ -84,10 +84,13 @@ kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font:
 .guide ol { margin: 12px 0 0; padding-left: 22px; }
 .guide h3 { margin-top: 24px; font-size: 17px; }
 
+@media (max-width: 859px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 719px) {
   .top { padding-top: 40px; padding-bottom: 28px; }
   h1 { font-size: 32px; }
-  .cards { grid-template-columns: 1fr; }
   .card { padding: 20px; }
   .download { flex: 1 1 auto; text-align: center; }
 }
